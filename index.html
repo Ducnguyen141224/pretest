@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163d33">
+    <title>Ôn tập Pretest · CNTT IUH</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="questions.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#question-title">Đến câu hỏi</a>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+                <div><strong>Pretest IUH</strong><span>Khoa Công nghệ Thông tin</span></div>
+            </div>
+            <nav class="deck-picker" aria-labelledby="deck-heading">
+                <h2 id="deck-heading">Bộ đề luyện tập</h2>
+                <div class="decks" id="decks"></div>
+            </nav>
+            <nav class="deck-picker practice-picker" aria-labelledby="practice-heading">
+                <h2 id="practice-heading">Luyện theo chế độ</h2>
+                <div class="decks">
+                    <button type="button" class="deck-button practice-button" id="open-review">
+                        <span class="deck-num review-icon" aria-hidden="true">↻</span>
+                        <span class="deck-name">Ôn câu sai</span>
+                        <span class="deck-size" id="review-count">0 câu</span>
+                    </button>
+                    <button type="button" class="deck-button practice-button" id="open-random">
+                        <span class="deck-num" aria-hidden="true">↝</span>
+                        <span class="deck-name">Ngẫu nhiên 20 câu</span>
+                    </button>
+                </div>
+            </nav>
+            <div class="sidebar-foot">
+                <span class="local-dot" aria-hidden="true"></span>
+                <span id="storage-status">Tiến độ lưu trên thiết bị này</span>
+            </div>
+        </aside>
+        <main>
+            <header class="hero">
+                <div>
+                    <p class="hero-label">THỰC TẬP DOANH NGHIỆP</p>
+                    <h1>Ôn tập Pretest</h1>
+                    <p class="hero-copy">Luyện trắc nghiệm với giải thích tiếng Việt.</p>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="ring ring-large"></div><div class="ring ring-small"></div>
+                    <div class="art-card art-back"></div>
+                    <div class="art-card art-front">
+                        <span class="art-code">&lt;/&gt;</span>
+                        <span class="art-lines"><i></i><i></i><i></i></span>
+                    </div>
+                    <span class="art-check">✓</span>
+                </div>
+            </header>
+            <div class="study-grid">
+                <section class="empty-practice card" id="empty-review" aria-labelledby="empty-review-title" hidden>
+                    <h2 id="empty-review-title" tabindex="-1">Không có câu sai cần ôn</h2>
+                    <p>Các câu trả lời sai trong bộ đề và lượt ngẫu nhiên sẽ xuất hiện ở đây.</p>
+                    <button type="button" class="button button-primary" id="back-to-deck">Về bộ đề đang làm →</button>
+                </section>
+                <section class="quiz card" aria-labelledby="question-title" id="quiz">
+                    <div class="quiz-meta"><span id="question-position"></span><span id="question-topic"></span></div>
+                    <p class="question-origin" id="question-origin" hidden></p>
+                    <h2 id="question-title" lang="en" tabindex="-1"></h2>
+                    <p class="source-instruction" id="source-instruction" lang="en" hidden></p>
+                    <div id="question-images" class="question-images" hidden></div>
+                    <pre id="question-code" hidden><code></code></pre>
+                    <p class="question-followup" id="question-followup" lang="en" hidden></p>
+                    <p class="selection-tip" id="selection-tip"></p>
+                    <div class="options" id="options" role="group" aria-labelledby="selection-tip"></div>
+                    <div id="answer-feedback" aria-live="polite" aria-atomic="true"></div>
+                    <footer class="quiz-footer">
+                        <button type="button" class="button button-light" id="previous">← <span>Câu trước</span></button>
+                        <button type="button" class="button button-primary" id="next"></button>
+                    </footer>
+                </section>
+                <aside class="overview card" id="overview" aria-label="Tiến độ luyện tập">
+                    <div class="overview-heading">
+                        <div><span class="overview-caption" id="overview-deck"></span><h2>Tiến độ luyện tập</h2></div>
+                        <span class="progress-percent" id="progress-percent"></span>
+                    </div>
+                    <progress id="progress" aria-label="Số câu đã làm"></progress>
+                    <div class="stats">
+                        <div><strong id="done-count">0</strong><span>Đã làm</span></div>
+                        <div><strong id="right-count">0</strong><span>Đúng</span></div>
+                        <div><strong id="wrong-count">0</strong><span>Sai</span></div>
+                    </div>
+                    <p class="reference-count" id="reference-count" hidden></p>
+                    <div class="overview-body">
+                        <div class="jump-heading">
+                            <h3>Danh sách câu</h3>
+                            <select id="jump-filter" aria-label="Lọc danh sách câu">
+                                <option value="all">Tất cả</option>
+                                <option value="unanswered">Chưa làm</option>
+                                <option value="wrong">Câu sai</option>
+                            </select>
+                        </div>
+                        <nav class="question-grid" id="question-grid" aria-label="Chuyển đến câu hỏi"></nav>
+                        <p class="empty-filter" id="empty-filter" hidden></p>
+                        <p class="source-note" id="source-note" hidden>Tài liệu bộ 3 bỏ qua câu số 4.</p>
+                    </div>
+                    <button type="button" class="reset-button" id="reset">Làm lại bộ đề</button>
+                </aside>
+            </div>
+        </main>
+    </div>
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+        <h2 id="reset-title">Làm lại bộ đề?</h2>
+        <p id="reset-copy">Tiến độ và đáp án đã chọn của bộ đề này sẽ được xóa.</p>
+        <form class="dialog-actions" method="dialog">
+            <button class="button button-light" value="cancel" autofocus>Hủy</button>
+            <button class="button button-primary" id="confirm-reset" value="reset">Làm lại</button>
+        </form>
+    </dialog>
+    <dialog id="summary-dialog" aria-labelledby="summary-title">
+        <h2 id="summary-title">Kết quả luyện tập</h2>
+        <p id="summary-copy"></p>
+        <form class="dialog-actions" method="dialog">
+            <button class="button button-light" value="close" autofocus>Đóng</button>
+            <button class="button button-primary" id="review-wrong" value="review">Ôn câu sai</button>
+        </form>
+    </dialog>
+</body>
+</html>
